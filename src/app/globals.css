@@ -124,31 +124,31 @@
 }
 
 .dark {
-  --background: oklch(0 0 0);
+  --background: #06080c;
   --foreground: oklch(0.9128 0 0);
-  --card: oklch(0.2178 0 0);
+  --card: #0c1016;
   --card-foreground: oklch(0.9128 0 0);
-  --popover: oklch(0.2178 0 0);
+  --popover: #0c1016;
   --popover-foreground: oklch(0.9128 0 0);
   --primary: oklch(0.8699 0 0);
   --primary-foreground: oklch(0 0 0);
   --secondary: oklch(0.4386 0 0);
   --secondary-foreground: oklch(1 0 0);
-  --muted: oklch(0.2686 0 0);
-  --muted-foreground: oklch(0.7155 0 0);
+  --muted: #111620;
+  --muted-foreground: oklch(0.74 0 0);
   --accent: oklch(0.7058 0 0);
   --accent-foreground: oklch(0 0 0);
   --destructive: oklch(0.6368 0.2078 25.3313);
   --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.3715 0 0);
-  --input: oklch(0.2178 0 0);
+  --border: #1a202c;
+  --input: #0c1016;
   --ring: oklch(0.7058 0 0);
   --chart-1: oklch(0.7058 0 0);
   --chart-2: oklch(0.7668 0 0);
   --chart-3: oklch(0.8266 0 0);
   --chart-4: oklch(0.8853 0 0);
   --chart-5: oklch(0.9431 0 0);
-  --sidebar: oklch(0.1822 0 0);
+  --sidebar: #090c11;
   --sidebar-foreground: oklch(0.9128 0 0);
   --sidebar-primary: oklch(0.8699 0 0);
   --sidebar-primary-foreground: oklch(0 0 0);
@@ -315,18 +315,18 @@ body {
 .BentoCard {
   position: relative;
   border-radius: 0.75rem;
-  border: 1.5px solid #2226; /* Outer border, default for dark mode */
-  background: #0a0a0a;
+  border: 1.5px solid #1a202caa; /* Outer border, default for dark mode */
+  background: #0c1016;
   box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.1),
     0 0 0 1.5px rgba(255, 255, 255, 0.04);
   overflow: hidden;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease,
+    background-color 0.35s ease;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: 0.75rem 0.25rem;
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
 }
 
 /* Light mode: white background and light border for BentoCard */
@@ -337,8 +337,8 @@ body {
 
 /* Dark mode: keep dark background and subtle border */
 .dark .BentoCard {
-  background: #0a0a0a;
-  border-color: #2226;
+  background: #0c1016;
+  border-color: #1a202caa;
 }
 
 .BentoCard::after {
@@ -384,6 +384,7 @@ body {
   border: 1.5px solid #f5f3e7; /* Outer border, light mode default */
   background: #fffef6;
   padding: 3px;
+  z-index: 1;
   overflow: hidden;
   box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.1),
     0 0 0 1.5px rgba(255, 255, 255, 0.04);
@@ -408,8 +409,8 @@ body {
 
 /* Dark mode: dark frame + subtle white inner */
 .dark .ProfileDoubleBorder {
-  border-color: #2226;
-  background: #0a0a0a;
+  border-color: #1a202caa;
+  background: #0c1016;
 }
 .dark .ProfileDoubleBorder::after {
   border: 1.5px solid rgba(255, 255, 255, 0.08);
@@ -443,9 +444,10 @@ body {
   position: relative;
   display: inline-block;
   border-radius: 0.75rem;
-  border: 1.5px solid #2226; /* Outer border, default for dark mode */
+  border: 1.5px solid #1a202caa; /* Outer border, default for dark mode */
   overflow: hidden;
-  background: #0a0a0a;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+  background: #0c1016;
   box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.1),
     0 0 0 1.5px rgba(255, 255, 255, 0.04);
 }
@@ -454,8 +456,8 @@ body {
   background: #fffef6;
 }
 .dark .skillsDoubleBorder {
-  border-color: #2226;
-  background: #0a0a0a;
+  border-color: #1a202caa;
+  background: #0c1016;
 }
 .skillsDoubleBorder::after {
   content: "";
@@ -542,4 +544,284 @@ body::-webkit-scrollbar,
   display: none; /* Chrome, Safari, Opera */
   width: 0;
   height: 0;
+}
+
+
+/* ============================================================
+   Ambient background, spotlight cards & motion polish
+   ============================================================ */
+
+/* Slightly brighter body text on the new slate surface */
+.dark p,
+.dark li,
+.dark span:not([class*="text-"]):not([class*="demon"]) {
+  color: rgba(255, 255, 255, 0.76);
+}
+
+/* --- Cursor spotlight + hover polish on cards --- */
+.BentoCard::before,
+.skillsDoubleBorder::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(0, 0, 0, 0.05),
+    transparent 70%
+  );
+}
+.dark .BentoCard::before,
+.dark .skillsDoubleBorder::before {
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(220, 70, 70, 0.14),
+    rgba(99, 112, 241, 0.06) 45%,
+    transparent 75%
+  );
+}
+.BentoCard:hover::before,
+.skillsDoubleBorder:hover::before {
+  opacity: 1;
+}
+.BentoCard::after,
+.skillsDoubleBorder::after {
+  transition: border-color 0.35s ease;
+}
+.dark .BentoCard:hover::after,
+.dark .skillsDoubleBorder:hover::after {
+  border-color: rgba(220, 80, 80, 0.3);
+}
+.dark .BentoCard:hover,
+.dark .skillsDoubleBorder:hover {
+  box-shadow: 0 14px 40px -14px rgba(0, 0, 0, 0.7),
+    0 0 28px -12px rgba(185, 28, 28, 0.35);
+}
+:root:not(.dark) .BentoCard:hover,
+:root:not(.dark) .skillsDoubleBorder:hover {
+  box-shadow: 0 12px 30px -14px rgba(60, 50, 20, 0.25);
+}
+
+/* --- Avatar aura + float --- */
+.avatar-wrap {
+  position: relative;
+}
+.avatar-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border-radius: 1.25rem;
+  background: conic-gradient(
+    from 0deg,
+    rgba(220, 60, 60, 0.55),
+    rgba(99, 112, 241, 0.45),
+    rgba(45, 160, 190, 0.35),
+    rgba(220, 60, 60, 0.55)
+  );
+  filter: blur(18px);
+  opacity: 0.2;
+}
+:root:not(.dark) .avatar-wrap::before {
+  opacity: 0.18;
+}
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+/* --- Section title: animated line --- */
+.section-title-line {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(
+    to right,
+    var(--border),
+    transparent
+  );
+}
+
+/* --- Subtle text shimmer for accent words --- */
+.shimmer-text {
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar-wrap,
+  .avatar-wrap::before,
+  .shimmer-text {
+    animation: none !important;
+  }
+}
+
+/* ============================================================
+   Round 3: texture, beam borders, marquee, hero details
+   ============================================================ */
+
+/* Marquee strip between sections */
+.marquee {
+  overflow: hidden;
+  border-block: 1px solid var(--border);
+  padding: 0.7rem 0;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee 38s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-row {
+  display: flex;
+  flex-shrink: 0;
+}
+.marquee-item {
+  font-family: var(--font-jap), sans-serif;
+  font-size: 1.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  padding-right: 1.5rem;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--muted-foreground);
+  transition: color 0.3s;
+}
+.marquee-item:hover {
+  color: var(--foreground);
+}
+.marquee-dot {
+  margin-left: 1.5rem;
+  font-size: 0.9rem;
+  color: #b91c1c;
+  -webkit-text-stroke: 0;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* Section index number */
+.section-index {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: #b91c1c;
+  border: 1px solid rgba(185, 28, 28, 0.4);
+  border-radius: 9999px;
+  padding: 0.15rem 0.5rem;
+}
+
+/* Image shine sweep on card hover */
+.shine-on-hover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.25) 50%, transparent 60%);
+  transform: translateX(-120%);
+}
+.group:hover .shine-on-hover::after {
+  transform: translateX(120%);
+  transition: transform 0.9s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none !important;
+  }
+}
+
+/* Cinematic backdrop: flat color + dust motes + vignette + film grain */
+.backdrop-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+}
+.mote {
+  position: absolute;
+  bottom: -10px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.35);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation-name: mote-rise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes mote-rise {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  10% { opacity: 0.45; }
+  90% { opacity: 0.45; }
+  100% { transform: translate3d(var(--dx, 40px), -112vh, 0); opacity: 0; }
+}
+:root:not(.dark) .mote {
+  background: rgba(30, 30, 40, 0.35);
+  box-shadow: none;
+}
+.backdrop-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.65) 100%);
+}
+:root:not(.dark) .backdrop-vignette { display: none; }
+.backdrop-grain {
+  position: absolute;
+  inset: -50%;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+:root:not(.dark) .backdrop-grain { opacity: 0.035; }
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-6%, 4%); }
+  40% { transform: translate(5%, -7%); }
+  60% { transform: translate(-4%, -3%); }
+  80% { transform: translate(7%, 5%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Chapter cards */
+.chapter-numeral {
+  position: absolute;
+  right: 0;
+  top: -0.5rem;
+  font-size: clamp(6rem, 18vw, 11rem);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--border);
+  opacity: 0.7;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mote { animation: none; }
+}
+
+
+/* Low-power devices: drop purely decorative layers and heavy effects */
+html[data-perf="low"] .mote,
+html[data-perf="low"] .backdrop-grain,
+html[data-perf="low"] .avatar-wrap::before {
+  display: none;
+}
+html[data-perf="low"] .BentoCard::before,
+html[data-perf="low"] .skillsDoubleBorder::before {
+  display: none;
+}
+@media (max-width: 640px) {
+  .mote:nth-child(n + 8) { display: none; }
+  .avatar-wrap::before { display: none; }
 }

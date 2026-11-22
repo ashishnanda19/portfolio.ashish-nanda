@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useThemeMode } from "@/hooks/useThemeMode";
+import Reveal from "@/components/Effects/Reveal";
 import Cd from "@/components/Miscellaneous/Cd";
 import {
   Accordion,
@@ -116,25 +117,25 @@ export default function AboutPage() {
         </p>
       </div>
 
-      <div className="flex flex-col gap-2">
+      <Reveal className="flex flex-col gap-2">
         <h2 className="smalll text-lg">{"<"} Experience {" />"}</h2>
         <Accordion type="single" collapsible className="w-full">
           {EXPERIENCE.map((item, i) => (
             <TimelineCard key={i} item={item} />
           ))}
         </Accordion>
-      </div>
+      </Reveal>
 
-      <div className="flex flex-col gap-2">
+      <Reveal className="flex flex-col gap-2">
         <h2 className="smalll text-lg">{"<"} Education {" />"}</h2>
         <Accordion type="single" collapsible className="w-full">
           {EDUCATION.map((item, i) => (
             <TimelineCard key={i} item={item} />
           ))}
         </Accordion>
-      </div>
+      </Reveal>
 
-      <div className="flex flex-col gap-2">
+      <Reveal className="flex flex-col gap-2">
         <h2 className="smalll text-lg">{"<"} Awards {" />"}</h2>
         <div className="BentoCard !items-start !justify-start !p-4">
           <div className="flex flex-col w-full">
@@ -153,7 +154,7 @@ export default function AboutPage() {
             ))}
           </div>
         </div>
-      </div>
+      </Reveal>
 
       <Cd />
     </div>

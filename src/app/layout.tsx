@@ -5,6 +5,11 @@ import { neu, lombok, cath, jap, instrument } from "@/lib/font";
 
 import { ThemeProvider } from "@/providers/ThemeProvider";
 import ApolloClientProvider from "@/providers/ApolloClientProvider";
+import Backdrop from "@/components/Effects/Backdrop";
+import PerfMode from "@/components/Effects/PerfMode";
+import Intro from "@/components/Effects/Intro";
+import ScrollProgress from "@/components/Effects/ScrollProgress";
+import CardSpotlight from "@/components/Effects/CardSpotlight";
 import SideScroller from "@/components/Miscellaneous/SideScroller";
 
 export const metadata: Metadata = {
@@ -20,17 +25,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark" suppressHydrationWarning>
       <body
         className={`${neu.variable} ${lombok.variable} ${cath.variable} ${jap.variable} ${instrument.variable} antialiased bg-background text-foreground`}
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
-          enableSystem
+          defaultTheme="dark"
           disableTransitionOnChange
         >
           <ApolloClientProvider>
+            <Backdrop />
+            <PerfMode />
+            <Intro />
+            <ScrollProgress />
+            <CardSpotlight />
             <SideScroller />
             {children}
           </ApolloClientProvider>

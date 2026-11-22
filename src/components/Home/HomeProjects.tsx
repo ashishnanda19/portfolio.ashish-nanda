@@ -1,4 +1,5 @@
-import Link from "next/link";
+import SectionHeading from "@/components/Effects/SectionHeading";
+import Reveal from "@/components/Effects/Reveal";
 import ProjectTemplate from "@/components/Work/ProjectTemplate";
 import ViewMoreButton from "@/components/Home/ViewMoreButton";
 import { Projects } from "@/data/projects";
@@ -8,16 +9,11 @@ const HomeProjects = () => {
 
   return (
     <div className="w-full max-w-5xl mx-auto px-4 py-4">
-      <Link
-        href="/work"
-        className="jap text-3xl mb-4 block hover:opacity-80 transition-opacity"
-      >
-        Works
-      </Link>
+      <SectionHeading href="/work" index="02">Works</SectionHeading>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
         {featured.map((project, index) => (
+          <Reveal key={index} delay={(index % 2) * 0.1} className="h-full">
           <ProjectTemplate
-            key={index}
             title={project.title}
             description={project.description}
             image={project.image}
@@ -25,6 +21,7 @@ const HomeProjects = () => {
             link={project.link}
             stack={project.stack}
           />
+          </Reveal>
         ))}
       </div>
       <div className="w-full flex justify-center mt-6">

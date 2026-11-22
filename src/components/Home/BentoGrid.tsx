@@ -1,4 +1,6 @@
 "use client";
+import { motion } from "motion/react";
+import { useIntroDone } from "@/hooks/useIntroDone";
 import { useMobileView } from "@/hooks/useMobileView";
 
 import DevVsDsa from "./BentoCards/DevVsDsa";
@@ -12,10 +14,14 @@ import WorkBento from "./BentoCards/WorkBento";
 
 const BentoGrid: React.FC = () => {
   const isMobile = useMobileView();
+  const introDone = useIntroDone();
 
   return (
     <div className="w-full max-w-5xl mx-auto p-4 ">
-      <div
+      <motion.div
+        initial="hidden"
+        animate={introDone ? "show" : "hidden"}
+        variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08, delayChildren: 0.15 } } }}
         className={
           isMobile
             ? "grid grid-cols-[1.8fr_1fr] grid-flow-row-dense gap-1.5 auto-rows-[150px]"
@@ -65,7 +71,7 @@ const BentoGrid: React.FC = () => {
             isMobile ? "col-span-2 row-span-1" : "col-span-3 row-span-1"
           }
         />
-      </div>
+      </motion.div>
     </div>
   );
 };

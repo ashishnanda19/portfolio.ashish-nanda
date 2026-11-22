@@ -44,7 +44,7 @@ const Navbar = () => {
   const router = useRouter();
 
   return (
-    <nav className="flex justify-between items-center py-4 px-4 min-md:px-50 w-full transition-colors bg-background text-foreground">
+    <nav className="flex justify-between items-center py-4 px-4 min-md:px-50 w-full transition-colors bg-transparent text-foreground">
       <div className="flex items-center hover:cursor-pointer  ">
         <div
           className="cursor-pointer select-none"

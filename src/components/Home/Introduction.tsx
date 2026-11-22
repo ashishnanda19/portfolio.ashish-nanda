@@ -1,14 +1,17 @@
 "use client";
 import { motion, stagger, useAnimate } from "motion/react";
+import { useIntroDone } from "@/hooks/useIntroDone";
 import { useThemeMode } from "@/hooks/useThemeMode";
 import Image from "next/image";
 import IntroductionImage from "../../../public/images/IntroductionImage.jpeg";
 import { useEffect, useState, type ReactNode } from "react";
+import RoleRotator from "./RoleRotator";
 import ResumeButton from "./ResumeButton";
 import { DrawCircleText } from "../Miscellaneous/DrawCircleText";
 
 export default function Introduction({ name }: { name: string }) {
   const theme = useThemeMode();
+  const introDone = useIntroDone();
   const [showGlow, setShowGlow] = useState(false);
 
   const introduction: ReactNode[][] = [
@@ -38,15 +41,15 @@ export default function Introduction({ name }: { name: string }) {
   function introAnimation() {
     animate(
       "span",
-      { opacity: 1, filter: "blur(0px)", y: 0 },
+      { opacity: 1, y: 0 },
       { duration: 0.3, ease: "easeInOut", delay: stagger(0.02) },
     );
   }
 
   useEffect(() => {
-    introAnimation();
+    if (introDone) introAnimation();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [introDone]);
 
   useEffect(() => {
     if (theme === "dark") {
@@ -56,7 +59,12 @@ export default function Introduction({ name }: { name: string }) {
     }
   }, [theme]);
   return (
-    <div className="w-full px-10 flex flex-col space-y-5">
+    <motion.div
+      className="w-full px-10 flex flex-col space-y-5"
+      initial={{ opacity: 0, scale: 1.05, y: 20 }}
+      animate={introDone ? { opacity: 1, scale: 1, y: 0 } : {}}
+      transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+    >
       {/* Introduction */}
       <motion.div className="flex items-center justify-between pt-2 max-[425px]:flex-col max-[425px]:items-center max-[425px]:gap-4">
         {/* Left: Heading and Name/Handle */}
@@ -80,7 +88,8 @@ export default function Introduction({ name }: { name: string }) {
               </motion.h1>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <RoleRotator />
+          <div className="flex items-center gap-2 mt-1">
             <ResumeButton />
             <motion.a
               href="https://x.com/ashish19n"
@@ -224,6 +233,7 @@ export default function Introduction({ name }: { name: string }) {
         </div>
         {/* Right: Image */}
         <div className="flex items-center max-[425px]:order-1 max-[425px]:mb-2">
+          <div className="avatar-wrap">
           <div className={`ProfileDoubleBorder${showGlow ? " red-glow" : ""}`}>
             <Image
               src={IntroductionImage}
@@ -232,6 +242,7 @@ export default function Introduction({ name }: { name: string }) {
               height={110}
               className="rounded-[0.55rem] object-cover w-[107px] h-[107px] block"
             />
+          </div>
           </div>
         </div>
       </motion.div>
@@ -253,7 +264,7 @@ export default function Introduction({ name }: { name: string }) {
                   .filter((word) => word.length > 0)
                   .map((word, wordIdx) => (
                     <motion.span
-                      style={{ opacity: 0, filter: "blur(10px)", y: 10 }}
+                      style={{ opacity: 0, y: 10 }}
                       key={`w-${lineIdx}-${itemIdx}-${wordIdx}`}
                     >
                       {word}
@@ -261,7 +272,7 @@ export default function Introduction({ name }: { name: string }) {
                   ))
               ) : (
                 <motion.span
-                  style={{ opacity: 0, filter: "blur(10px)", y: 10 }}
+                  style={{ opacity: 0, y: 10 }}
                   key={`w-${lineIdx}-${itemIdx}`}
                 >
                   {item}
@@ -271,6 +282,6 @@ export default function Introduction({ name }: { name: string }) {
           </div>
         ))}
       </div>
-    </div>
+    </motion.div>
   );
 }

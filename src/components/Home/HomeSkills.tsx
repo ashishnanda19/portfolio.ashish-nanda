@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import SectionHeading from "@/components/Effects/SectionHeading";
 import SkillsContainer from "@/components/Skills/SkillsContainer";
 import {
   Cpp,
@@ -93,15 +93,10 @@ const allSkills = [
 export default function HomeSkills() {
   return (
     <div className="w-full max-w-5xl mx-auto px-4 py-4">
-      <Link
-        href="/skills"
-        className="jap text-3xl mb-4 block hover:opacity-80 transition-opacity"
-      >
-        Skills
-      </Link>
+      <SectionHeading href="/skills" index="01">Skills</SectionHeading>
       <div className="flex flex-wrap gap-1.5">
         {allSkills.map((skill, i) => (
-          <SkillsContainer key={i} icon={skill.icon} name={skill.name} />
+          <SkillsContainer key={i} index={i} icon={skill.icon} name={skill.name} />
         ))}
       </div>
     </div>

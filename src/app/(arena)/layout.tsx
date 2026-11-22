@@ -24,8 +24,6 @@ export default function Layout({ children }: ChildrenProps) {
         style={{
           background:
             "linear-gradient(to top, var(--background) 0%, color-mix(in srgb, var(--background) 95%, transparent) 25%, color-mix(in srgb, var(--background) 70%, transparent) 50%, color-mix(in srgb, var(--background) 30%, transparent) 75%, transparent 100%)",
-          backdropFilter: "blur(2px)",
-          WebkitBackdropFilter: "blur(2px)",
           maskImage:
             "linear-gradient(to top, black 0%, black 40%, transparent 100%)",
           WebkitMaskImage:

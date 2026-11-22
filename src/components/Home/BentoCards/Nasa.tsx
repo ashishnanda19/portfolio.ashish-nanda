@@ -75,7 +75,7 @@ const Nasa = ({ className }: { className: string }) => {
   if (error || !apodData) {
     return (
       <BentoCard className={`relative overflow-hidden ${className}`}>
-        <div className="absolute inset-0 bg-[#0a0a0a] flex flex-col items-center justify-center gap-2 p-1">
+        <div className="absolute inset-0 bg-[#0c1016] flex flex-col items-center justify-center gap-2 p-1">
           <span className="text-xs text-white/50 text-center">
             Unable to load
           </span>
