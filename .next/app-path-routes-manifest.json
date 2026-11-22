@@ -1,0 +1,13 @@
+{
+  "/api/leetcode/route": "/api/leetcode",
+  "/api/nasa/route": "/api/nasa",
+  "/api/quotes/route": "/api/quotes",
+  "/_not-found/page": "/_not-found",
+  "/(arena)/(home)/page": "/",
+  "/(arena)/about/page": "/about",
+  "/(arena)/arena/page": "/arena",
+  "/(arena)/certificates/page": "/certificates",
+  "/(arena)/skills/page": "/skills",
+  "/(arena)/blog/page": "/blog",
+  "/(arena)/work/page": "/work"
+}

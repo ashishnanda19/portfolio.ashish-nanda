@@ -1,55 +1,126 @@
 {
   "pages": {
-    "/layout": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/css/app/layout.css",
-      "static/chunks/app/layout.js"
-    ],
-    "/(arena)/layout": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/(arena)/layout.js"
-    ],
-    "/(arena)/(home)/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/(arena)/(home)/page.js"
+    "/_not-found/page": [
+      "static/chunks/webpack-59025127739ebe56.js",
+      "static/chunks/4bd1b696-409494caf8c83275.js",
+      "static/chunks/255-dc5f45a243dc3a80.js",
+      "static/chunks/main-app-5c56bf170adbd5fa.js",
+      "static/chunks/app/_not-found/page-2df39810095d5098.js"
     ],
     "/api/leetcode/route": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/api/leetcode/route.js"
-    ],
-    "/api/quotes/route": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/api/quotes/route.js"
+      "static/chunks/webpack-59025127739ebe56.js",
+      "static/chunks/4bd1b696-409494caf8c83275.js",
+      "static/chunks/255-dc5f45a243dc3a80.js",
+      "static/chunks/main-app-5c56bf170adbd5fa.js",
+      "static/chunks/app/api/leetcode/route-06a51a7e1b45a61c.js"
     ],
     "/api/nasa/route": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/api/nasa/route.js"
+      "static/chunks/webpack-59025127739ebe56.js",
+      "static/chunks/4bd1b696-409494caf8c83275.js",
+      "static/chunks/255-dc5f45a243dc3a80.js",
+      "static/chunks/main-app-5c56bf170adbd5fa.js",
+      "static/chunks/app/api/nasa/route-06a51a7e1b45a61c.js"
+    ],
+    "/api/quotes/route": [
+      "static/chunks/webpack-59025127739ebe56.js",
+      "static/chunks/4bd1b696-409494caf8c83275.js",
+      "static/chunks/255-dc5f45a243dc3a80.js",
+      "static/chunks/main-app-5c56bf170adbd5fa.js",
+      "static/chunks/app/api/quotes/route-06a51a7e1b45a61c.js"
+    ],
+    "/layout": [
+      "static/chunks/webpack-59025127739ebe56.js",
+      "static/chunks/4bd1b696-409494caf8c83275.js",
+      "static/chunks/255-dc5f45a243dc3a80.js",
+      "static/chunks/main-app-5c56bf170adbd5fa.js",
+      "static/css/178ef0b7bdc8cc45.css",
+      "static/css/a2b19b10d313a4ff.css",
+      "static/chunks/955-7bba202c70041c24.js",
+      "static/chunks/109-fc4d5712bbd09a44.js",
+      "static/chunks/651-de06d113700c5e25.js",
+      "static/chunks/app/layout-08c1a59bbd913bc6.js"
+    ],
+    "/(arena)/layout": [
+      "static/chunks/webpack-59025127739ebe56.js",
+      "static/chunks/4bd1b696-409494caf8c83275.js",
+      "static/chunks/255-dc5f45a243dc3a80.js",
+      "static/chunks/main-app-5c56bf170adbd5fa.js",
+      "static/chunks/381-cc7f706597701765.js",
+      "static/chunks/955-7bba202c70041c24.js",
+      "static/chunks/239-0eecfa11e7819d4b.js",
+      "static/chunks/596-f05f49f20e886eb6.js",
+      "static/chunks/app/(arena)/layout-bca69645937d01c4.js"
+    ],
+    "/(arena)/(home)/page": [
+      "static/chunks/webpack-59025127739ebe56.js",
+      "static/chunks/4bd1b696-409494caf8c83275.js",
+      "static/chunks/255-dc5f45a243dc3a80.js",
+      "static/chunks/main-app-5c56bf170adbd5fa.js",
+      "static/chunks/381-cc7f706597701765.js",
+      "static/chunks/955-7bba202c70041c24.js",
+      "static/chunks/239-0eecfa11e7819d4b.js",
+      "static/chunks/596-f05f49f20e886eb6.js",
+      "static/chunks/109-fc4d5712bbd09a44.js",
+      "static/chunks/179-b812bbb7059b061a.js",
+      "static/chunks/641-2d6bb48476f26fc2.js",
+      "static/chunks/app/(arena)/(home)/page-ffd0a856bc26ef3d.js"
     ],
     "/(arena)/about/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/(arena)/about/page.js"
+      "static/chunks/webpack-59025127739ebe56.js",
+      "static/chunks/4bd1b696-409494caf8c83275.js",
+      "static/chunks/255-dc5f45a243dc3a80.js",
+      "static/chunks/main-app-5c56bf170adbd5fa.js",
+      "static/chunks/381-cc7f706597701765.js",
+      "static/chunks/239-0eecfa11e7819d4b.js",
+      "static/chunks/53-f042a9b73abddd2d.js",
+      "static/chunks/app/(arena)/about/page-2d2513dee0828145.js"
     ],
     "/(arena)/arena/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/(arena)/arena/page.js"
+      "static/chunks/webpack-59025127739ebe56.js",
+      "static/chunks/4bd1b696-409494caf8c83275.js",
+      "static/chunks/255-dc5f45a243dc3a80.js",
+      "static/chunks/main-app-5c56bf170adbd5fa.js",
+      "static/chunks/381-cc7f706597701765.js",
+      "static/chunks/app/(arena)/arena/page-ea3b4004ace8e12f.js"
     ],
-    "/(arena)/work/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/(arena)/work/page.js"
+    "/(arena)/certificates/page": [
+      "static/chunks/webpack-59025127739ebe56.js",
+      "static/chunks/4bd1b696-409494caf8c83275.js",
+      "static/chunks/255-dc5f45a243dc3a80.js",
+      "static/chunks/main-app-5c56bf170adbd5fa.js",
+      "static/chunks/381-cc7f706597701765.js",
+      "static/chunks/955-7bba202c70041c24.js",
+      "static/chunks/app/(arena)/certificates/page-bb0ca6e583a535f0.js"
     ],
     "/(arena)/skills/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/(arena)/skills/page.js"
+      "static/chunks/webpack-59025127739ebe56.js",
+      "static/chunks/4bd1b696-409494caf8c83275.js",
+      "static/chunks/255-dc5f45a243dc3a80.js",
+      "static/chunks/main-app-5c56bf170adbd5fa.js",
+      "static/chunks/381-cc7f706597701765.js",
+      "static/chunks/955-7bba202c70041c24.js",
+      "static/chunks/641-2d6bb48476f26fc2.js",
+      "static/chunks/app/(arena)/skills/page-7e3f20f6ead7b1d3.js"
+    ],
+    "/(arena)/blog/page": [
+      "static/chunks/webpack-59025127739ebe56.js",
+      "static/chunks/4bd1b696-409494caf8c83275.js",
+      "static/chunks/255-dc5f45a243dc3a80.js",
+      "static/chunks/main-app-5c56bf170adbd5fa.js",
+      "static/chunks/381-cc7f706597701765.js",
+      "static/chunks/955-7bba202c70041c24.js",
+      "static/chunks/app/(arena)/blog/page-c0d2763a39d58075.js"
+    ],
+    "/(arena)/work/page": [
+      "static/chunks/webpack-59025127739ebe56.js",
+      "static/chunks/4bd1b696-409494caf8c83275.js",
+      "static/chunks/255-dc5f45a243dc3a80.js",
+      "static/chunks/main-app-5c56bf170adbd5fa.js",
+      "static/chunks/381-cc7f706597701765.js",
+      "static/chunks/955-7bba202c70041c24.js",
+      "static/chunks/239-0eecfa11e7819d4b.js",
+      "static/chunks/641-2d6bb48476f26fc2.js",
+      "static/chunks/app/(arena)/work/page-881ac9d855819089.js"
     ]
   }
 }
