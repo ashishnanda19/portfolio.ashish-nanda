@@ -76,11 +76,20 @@ export default function Intro() {
       return;
     }
     document.documentElement.style.overflow = "hidden";
+    // Keyboard users can skip, same as clicking.
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" || e.key === "Enter" || e.key === " ") {
+        window.removeEventListener("keydown", onKey);
+        finish();
+      }
+    };
+    window.addEventListener("keydown", onKey);
     timers.current = [
       setTimeout(signal, T_SIGNAL * 1000),
       setTimeout(finish, T_END * 1000),
     ];
     return () => {
+      window.removeEventListener("keydown", onKey);
       timers.current.forEach(clearTimeout);
       document.documentElement.style.overflow = "";
     };

@@ -6,6 +6,7 @@ import Image from "next/image";
 import IntroductionImage from "../../../public/images/IntroductionImage.jpeg";
 import { useEffect, useState, type ReactNode } from "react";
 import RoleRotator from "./RoleRotator";
+import InkName from "./InkName";
 import ResumeButton from "./ResumeButton";
 import { DrawCircleText } from "../Miscellaneous/DrawCircleText";
 
@@ -73,11 +74,10 @@ export default function Introduction({ name }: { name: string }) {
             Hey It&apos;s me
           </motion.h1>
           <div className="flex items-center gap-3 max-[425px]:justify-center max-[425px]:w-full">
-            <motion.h1
+            <InkName
+              name={name}
               className={`jap text-4xl ${theme === "dark" ? "demon-red" : ""}`}
-            >
-              {name}
-            </motion.h1>
+            />
             <div className="flex items-center">
               <motion.h1 className="text jap text-3xl mr-1">/</motion.h1>
               <motion.h1 className="text smalll text-sm mt-3">

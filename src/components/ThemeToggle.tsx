@@ -21,8 +21,12 @@ type DocumentVT = Document & {
 };
 
 export function ThemeToggle({ charizardMode = false }: ThemeToggleProps) {
-  const { theme, setTheme } = useTheme();
-  const isDark = theme === "dark";
+  const { resolvedTheme, setTheme } = useTheme();
+  // The server cannot know the theme; render the default (dark) until mounted
+  // so the first client render matches the server HTML.
+  const [mounted, setMounted] = useState(false);
+  React.useEffect(() => setMounted(true), []);
+  const isDark = mounted ? resolvedTheme === "dark" : true;
   const [showCharizard, setShowCharizard] = useState(false);
   const [showWhiteCharizard, setShowWhiteCharizard] = useState(false);
   const [animating, setAnimating] = useState(false);

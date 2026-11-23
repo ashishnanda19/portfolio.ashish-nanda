@@ -825,3 +825,21 @@ html[data-perf="low"] .skillsDoubleBorder::before {
   .mote:nth-child(n + 8) { display: none; }
   .avatar-wrap::before { display: none; }
 }
+
+/* ---- Polish pass: marquee lean, keyboard focus ---- */
+.marquee-lean {
+  will-change: transform;
+}
+html[data-perf="low"] .marquee-lean {
+  transform: none !important;
+}
+
+/* Keyboard focus in the site's red ink; pointer clicks stay clean. */
+:focus-visible {
+  outline: 2px solid #ff0000;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+:root:not(.dark) :focus-visible {
+  outline-color: #b91c1c;
+}
