@@ -15,28 +15,71 @@ export default function Introduction({ name }: { name: string }) {
   const introDone = useIntroDone();
   const [showGlow, setShowGlow] = useState(false);
 
-  const introduction: ReactNode[][] = [
-    [
-      "Hey!",
-      "I'm",
-      "an",
-      "engineer",
-      "who",
-      "loves",
-      <DrawCircleText key="building" text="building" />,
-      "things that don't just work, but feel right.",
-    ],
-    [
-      "Backend, distributed systems, and AI infrastructure excite me.",
-      "I believe actions speak louder than words, so I put my code where my mouth is.",
-    ],
-    [
-      "Currently building Kredo, the app and technology partner for student financing, where a licensed NBFC lender assesses credit and moves the money.",
-      "I've shipped products used by over 250 users, contributed to open source by fixing a resource leak in OpenSRE, and recently completed my research internship at IIT (BHU) in May 2026, working on mathematical models for Net Zero practices in MSMEs.",
-    ],
-    [
-      "When I'm not coding, I'm usually hacking on side projects or breaking things just to see how they tick.",
-    ],
+  // A segment is plain text, a bold lead-in ({ b }), or a ready-made node.
+  type Segment = string | { b: string } | ReactNode;
+  const introduction: { list?: boolean; segs: Segment[] }[] = [
+    {
+      segs: [
+        "I",
+        "build",
+        "things",
+        "that",
+        <DrawCircleText key="ship" text="ship." />,
+      ],
+    },
+    {
+      segs: [
+        "I'm a backend and full-stack developer who likes taking an idea all the way to something real people use. I work on event-driven systems, real-time apps and LLM products, and I don't count something as done until it runs in production.",
+      ],
+    },
+    { segs: ["What I've been building:"] },
+    {
+      list: true,
+      segs: [
+        { b: "Diffloom:" },
+        "a macOS app for anyone running multiple Claude Code or Codex sessions. It groups related changes across agents, explains why they belong together, and flags risks like leaked secrets, weakened tests and overlapping edits before you review. You can approve, revert a single hunk or send it back to the agent.",
+      ],
+    },
+    {
+      list: true,
+      segs: [
+        { b: "VidFlow:" },
+        "a distributed video transcoding platform that turns one upload into 360p to 1080p outputs. Its GPU path cut transcode time from 27s to 14s. 100+ GitHub stars and 250+ users.",
+      ],
+    },
+    {
+      list: true,
+      segs: [
+        { b: "OpenSRE:" },
+        "a merged open-source contribution where I fixed a resource leak across every storage provider, so connections now close cleanly after each sync.",
+      ],
+    },
+    {
+      list: true,
+      segs: [
+        { b: "IIT BHU:" },
+        "as a research intern, I built an optimization model for MSME supply chains that cut cost by 5.1% and emissions by 33%.",
+      ],
+    },
+    {
+      list: true,
+      segs: [
+        { b: "SafeTrail:" },
+        "a real-time emergency response platform with live location under 200ms, nearby services found in under 50ms, and voice-triggered SOS.",
+      ],
+    },
+    {
+      list: true,
+      segs: [
+        { b: "HyperRAG-X:" },
+        "a hybrid RAG platform where four agents work together, and a separate agent flags contradictions across documents.",
+      ],
+    },
+    {
+      segs: [
+        "I've also been a National Semifinalist at Flipkart GRiD 7.0 and solved 1000+ DSA problems across different platforms. Different projects, same habit: pick a real problem, build it end to end, and keep going until it works for someone other than me.",
+      ],
+    },
   ];
   const [scope, animate] = useAnimate();
   function introAnimation() {
@@ -286,30 +329,39 @@ export default function Introduction({ name }: { name: string }) {
         {introduction.map((line, lineIdx) => (
           <div
             key={`line-${lineIdx}`}
-            className="flex flex-wrap gap-x-2 gap-y-1 w-full"
+            className={`flex flex-wrap gap-x-2 gap-y-1 w-full ${
+              line.list ? "text-[16px] pl-4 max-[425px]:pl-2" : ""
+            }`}
           >
-            {line.map((item, itemIdx) =>
-              typeof item === "string" ? (
-                item
-                  .split(/\s+/)
-                  .filter((word) => word.length > 0)
-                  .map((word, wordIdx) => (
-                    <motion.span
-                      style={{ opacity: 0, y: 10 }}
-                      key={`w-${lineIdx}-${itemIdx}-${wordIdx}`}
-                    >
-                      {word}
-                    </motion.span>
-                  ))
-              ) : (
-                <motion.span
-                  style={{ opacity: 0, y: 10 }}
-                  key={`w-${lineIdx}-${itemIdx}`}
-                >
-                  {item}
-                </motion.span>
-              ),
-            )}
+            {line.segs.map((item, itemIdx) => {
+              const bold =
+                typeof item === "object" && item !== null && "b" in item
+                  ? (item as { b: string }).b
+                  : null;
+              const text = bold ?? (typeof item === "string" ? item : null);
+              if (text === null) {
+                return (
+                  <motion.span
+                    style={{ opacity: 0, y: 10 }}
+                    key={`w-${lineIdx}-${itemIdx}`}
+                  >
+                    {item as ReactNode}
+                  </motion.span>
+                );
+              }
+              return text
+                .split(/\s+/)
+                .filter((word) => word.length > 0)
+                .map((word, wordIdx) => (
+                  <motion.span
+                    style={{ opacity: 0, y: 10 }}
+                    className={bold ? "font-bold" : undefined}
+                    key={`w-${lineIdx}-${itemIdx}-${wordIdx}`}
+                  >
+                    {word}
+                  </motion.span>
+                ));
+            })}
           </div>
         ))}
       </div>

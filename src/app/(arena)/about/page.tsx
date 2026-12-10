@@ -12,33 +12,6 @@ import {
 } from "@/components/ui/accordion";
 import { EXPERIENCE, EDUCATION, AWARDS, type TimelineItem } from "@/data/about";
 
-const ABOUT_PROJECTS = [
-  {
-    name: "Diffloom",
-    text: "a macOS app for anyone running multiple Claude Code or Codex sessions. It groups related changes across agents, explains why they belong together, and flags risks like leaked secrets, weakened tests and overlapping edits before you review. You can approve, revert a single hunk or send it back to the agent.",
-  },
-  {
-    name: "VidFlow",
-    text: "a distributed video transcoding platform that turns one upload into 360p to 1080p outputs. Its GPU path cut transcode time from 27s to 14s. 100+ GitHub stars and 250+ users.",
-  },
-  {
-    name: "OpenSRE",
-    text: "a merged open-source contribution where I fixed a resource leak across every storage provider, so connections now close cleanly after each sync.",
-  },
-  {
-    name: "IIT BHU",
-    text: "as a research intern, I built an optimization model for MSME supply chains that cut cost by 5.1% and emissions by 33%.",
-  },
-  {
-    name: "SafeTrail",
-    text: "a real-time emergency response platform with live location under 200ms, nearby services found in under 50ms, and voice-triggered SOS.",
-  },
-  {
-    name: "HyperRAG-X",
-    text: "a hybrid RAG platform where four agents work together, and a separate agent flags contradictions across documents.",
-  },
-];
-
 function TimelineCard({ item }: { item: TimelineItem }) {
   const image = item.image;
   return (
@@ -134,32 +107,14 @@ export default function AboutPage() {
         <h1 className={`jap text-4xl ${theme === "dark" ? "demon-red" : ""}`}>
           About
         </h1>
-        <div className="smalll text-sm text-muted-foreground mt-3 max-w-xl leading-relaxed space-y-3">
-          <p className="text-base text-foreground font-semibold">
-            I build things that ship.
-          </p>
-          <p>
-            I&apos;m a backend and full-stack developer who likes taking an
-            idea all the way to something real people use. I work on
-            event-driven systems, real-time apps and LLM products, and I
-            don&apos;t count something as done until it runs in production.
-          </p>
-          <p className="text-foreground">What I&apos;ve been building:</p>
-          <ul className="space-y-2">
-            {ABOUT_PROJECTS.map((p) => (
-              <li key={p.name}>
-                <strong className="text-foreground">{p.name}</strong>:{" "}
-                {p.text}
-              </li>
-            ))}
-          </ul>
-          <p>
-            I&apos;ve also been a National Semifinalist at Flipkart GRiD 7.0
-            and solved 1000+ DSA problems across different platforms.
-            Different projects, same habit: pick a real problem, build it end
-            to end, and keep going until it works for someone other than me.
-          </p>
-        </div>
+        <p className="smalll text-sm text-muted-foreground mt-3 max-w-xl leading-relaxed">
+          Engineer. I love building, breaking, and shipping things. Backend,
+          distributed systems, and AI infrastructure excite me — I believe
+          actions speak louder than words, so I put my code where my mouth
+          is. Founder of Kredo, ML Analyst at Shipd (YC W24), and a former
+          Research Intern at IIT (BHU) (completed May 2026). Open to SWE roles
+          starting 2027.
+        </p>
       </div>
 
       <Reveal className="flex flex-col gap-2">
