@@ -26,6 +26,15 @@ export const Projects: Project[] = [
     ],
   },
   {
+    title: "Kredo",
+    description:
+      "App and technology partner for student financing: students scan and pay at campus vendors from a small credit limit, while a licensed NBFC lender assesses credit and moves all the money.",
+    image: "/images/projects/kredo.png",
+    github: "https://github.com/ashishnanda19/Kredo",
+    link: "https://www.kredopay.site/",
+    stack: [SKILLS.TypeScript, SKILLS.Python, SKILLS.Docker, SKILLS.CSS],
+  },
+  {
     title: "DiffLoom",
     description:
       "A macOS menu bar app that gathers what your Claude Code and Codex agents changed, groups related changes, and flags leaked secrets, weakened tests and overlapping edits before you review.",
