@@ -1,6 +1,5 @@
 "use client";
-import { motion, stagger, useAnimate } from "motion/react";
-import { useIntroDone } from "@/hooks/useIntroDone";
+import { motion } from "motion/react";
 import { useThemeMode } from "@/hooks/useThemeMode";
 import Image from "next/image";
 import IntroductionImage from "../../../public/images/IntroductionImage.jpeg";
@@ -12,7 +11,6 @@ import { DrawCircleText } from "../Miscellaneous/DrawCircleText";
 
 export default function Introduction({ name }: { name: string }) {
   const theme = useThemeMode();
-  const introDone = useIntroDone();
   const [showGlow, setShowGlow] = useState(false);
 
   // A segment is plain text, a bold lead-in ({ b }), or a ready-made node.
@@ -20,10 +18,7 @@ export default function Introduction({ name }: { name: string }) {
   const introduction: { list?: boolean; segs: Segment[] }[] = [
     {
       segs: [
-        "I",
-        "build",
-        "things",
-        "that",
+        "I build things that",
         <DrawCircleText key="ship" text="ship." />,
       ],
     },
@@ -81,20 +76,6 @@ export default function Introduction({ name }: { name: string }) {
       ],
     },
   ];
-  const [scope, animate] = useAnimate();
-  function introAnimation() {
-    animate(
-      "span",
-      { opacity: 1, y: 0 },
-      { duration: 0.3, ease: "easeInOut", delay: stagger(0.02) },
-    );
-  }
-
-  useEffect(() => {
-    if (introDone) introAnimation();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [introDone]);
-
   useEffect(() => {
     if (theme === "dark") {
       setShowGlow(true);
@@ -103,12 +84,7 @@ export default function Introduction({ name }: { name: string }) {
     }
   }, [theme]);
   return (
-    <motion.div
-      className="w-full px-10 flex flex-col space-y-5"
-      initial={{ opacity: 0, scale: 1.05, y: 20 }}
-      animate={introDone ? { opacity: 1, scale: 1, y: 0 } : {}}
-      transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
-    >
+    <div className="w-full px-10 flex flex-col space-y-5">
       {/* Introduction */}
       <motion.div className="flex items-center justify-between pt-2 max-[425px]:flex-col max-[425px]:items-center max-[425px]:gap-4">
         {/* Left: Heading and Name/Handle */}
@@ -322,49 +298,38 @@ export default function Introduction({ name }: { name: string }) {
       </motion.div>
 
       {/* testimonial */}
-      <div
-        ref={scope}
-        className="flex flex-col gap-y-2 smalll text-[19px] w-full max-w-full leading-relaxed"
-      >
+      <div className="flex flex-col gap-y-2 smalll text-[19px] w-full max-w-full leading-relaxed">
         {introduction.map((line, lineIdx) => (
-          <div
+          <motion.div
             key={`line-${lineIdx}`}
-            className={`flex flex-wrap gap-x-2 gap-y-1 w-full ${
+            className={`w-full ${
               line.list ? "text-[16px] pl-4 max-[425px]:pl-2" : ""
             }`}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: 0.25,
+              ease: "easeOut",
+              delay: Math.min(lineIdx * 0.03, 0.2),
+            }}
           >
             {line.segs.map((item, itemIdx) => {
-              const bold =
-                typeof item === "object" && item !== null && "b" in item
-                  ? (item as { b: string }).b
-                  : null;
-              const text = bold ?? (typeof item === "string" ? item : null);
-              if (text === null) {
+              if (typeof item === "object" && item !== null && "b" in item) {
                 return (
-                  <motion.span
-                    style={{ opacity: 0, y: 10 }}
-                    key={`w-${lineIdx}-${itemIdx}`}
-                  >
-                    {item as ReactNode}
-                  </motion.span>
+                  <span key={itemIdx} className="font-bold">
+                    {(item as { b: string }).b}{" "}
+                  </span>
                 );
               }
-              return text
-                .split(/\s+/)
-                .filter((word) => word.length > 0)
-                .map((word, wordIdx) => (
-                  <motion.span
-                    style={{ opacity: 0, y: 10 }}
-                    className={bold ? "font-bold" : undefined}
-                    key={`w-${lineIdx}-${itemIdx}-${wordIdx}`}
-                  >
-                    {word}
-                  </motion.span>
-                ));
+              return (
+                <span key={itemIdx}>
+                  {item as ReactNode}{" "}
+                </span>
+              );
             })}
-          </div>
+          </motion.div>
         ))}
       </div>
-    </motion.div>
+    </div>
   );
 }

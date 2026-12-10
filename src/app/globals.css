@@ -124,7 +124,7 @@
 }
 
 .dark {
-  --background: #06080c;
+  --background: #000000;
   --foreground: oklch(0.9128 0 0);
   --card: #0c1016;
   --card-foreground: oklch(0.9128 0 0);
@@ -148,7 +148,7 @@
   --chart-3: oklch(0.8266 0 0);
   --chart-4: oklch(0.8853 0 0);
   --chart-5: oklch(0.9431 0 0);
-  --sidebar: #090c11;
+  --sidebar: #000000;
   --sidebar-foreground: oklch(0.9128 0 0);
   --sidebar-primary: oklch(0.8699 0 0);
   --sidebar-primary-foreground: oklch(0 0 0);
@@ -783,6 +783,8 @@ body::-webkit-scrollbar,
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 :root:not(.dark) .backdrop-grain { opacity: 0.035; }
+/* Dark mode is pure black: no grain lifting the blacks. */
+.dark .backdrop-grain { display: none; }
 @keyframes grain {
   0% { transform: translate(0, 0); }
   20% { transform: translate(-6%, 4%); }

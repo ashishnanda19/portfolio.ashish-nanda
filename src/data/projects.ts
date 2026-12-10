@@ -11,15 +11,6 @@ export interface Project {
 
 export const Projects: Project[] = [
   {
-    title: "DiffLoom",
-    description:
-      "A macOS menu bar app that gathers what your Claude Code and Codex agents changed, groups related changes, and flags leaked secrets, weakened tests and overlapping edits before you review.",
-    image: "/images/projects/diffloom.png",
-    github: "https://github.com/ashishnanda19/DiffLoom",
-    link: "https://www.diffloom.co.in/",
-    stack: [SKILLS.TypeScript, SKILLS.NextJS, "Swift"],
-  },
-  {
     title: "Distributed Video Transcoder",
     description:
       "Infinite-scale distributed video transcoding pipeline with AWS-based queuing, multi-resolution output, and secure streaming architecture.",
@@ -33,6 +24,15 @@ export const Projects: Project[] = [
       SKILLS.MongoDB,
       SKILLS.Docker,
     ],
+  },
+  {
+    title: "DiffLoom",
+    description:
+      "A macOS menu bar app that gathers what your Claude Code and Codex agents changed, groups related changes, and flags leaked secrets, weakened tests and overlapping edits before you review.",
+    image: "/images/projects/diffloom.png",
+    github: "https://github.com/ashishnanda19/DiffLoom",
+    link: "https://www.diffloom.co.in/",
+    stack: [SKILLS.HTML, SKILLS.TypeScript, SKILLS.CSS, "RouterOS Script"],
   },
   {
     title: "SafeTrail",
