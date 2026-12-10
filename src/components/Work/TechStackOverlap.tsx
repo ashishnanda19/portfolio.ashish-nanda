@@ -47,6 +47,7 @@ import {
   SocketIO,
   D3,
   CMake,
+  Swift,
 } from "@/components/Skills/SkillsLogo";
 
 // Re-export SKILLS from the separate file for convenience
@@ -108,6 +109,7 @@ const skillLogoMap: { [key: string]: React.ComponentType } = {
   "Socket.io": SocketIO,
   "D3.js": D3,
   CMake: CMake,
+  Swift: Swift,
 };
 
 interface TechStackOverlapProps {

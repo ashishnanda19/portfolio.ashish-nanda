@@ -70,11 +70,6 @@ export default function Introduction({ name }: { name: string }) {
         "a hybrid RAG platform where four agents work together, and a separate agent flags contradictions across documents.",
       ],
     },
-    {
-      segs: [
-        "I've also been a National Semifinalist at Flipkart GRiD 7.0 and solved 1000+ DSA problems across different platforms. Different projects, same habit: pick a real problem, build it end to end, and keep going until it works for someone other than me.",
-      ],
-    },
   ];
   useEffect(() => {
     if (theme === "dark") {

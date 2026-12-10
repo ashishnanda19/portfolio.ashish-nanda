@@ -4,6 +4,7 @@ export const SKILLS = {
   CPP: "C++",
   Java: "Java",
   Python: "Python",
+  Swift: "Swift",
   HTML: "HTML",
   CSS: "CSS",
   Tailwind: "Tailwind",

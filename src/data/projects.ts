@@ -32,7 +32,13 @@ export const Projects: Project[] = [
     image: "/images/projects/kredo.png",
     github: "https://github.com/ashishnanda19/Kredo",
     link: "https://www.kredopay.site/",
-    stack: [SKILLS.TypeScript, SKILLS.Python, SKILLS.Docker, SKILLS.CSS],
+    stack: [
+      SKILLS.NextJS,
+      SKILLS.React,
+      SKILLS.TypeScript,
+      SKILLS.TailwindCSS,
+      "FastAPI",
+    ],
   },
   {
     title: "DiffLoom",
@@ -41,7 +47,13 @@ export const Projects: Project[] = [
     image: "/images/projects/diffloom.png",
     github: "https://github.com/ashishnanda19/DiffLoom",
     link: "https://www.diffloom.co.in/",
-    stack: [SKILLS.HTML, SKILLS.TypeScript, SKILLS.CSS, "RouterOS Script"],
+    stack: [
+      SKILLS.Swift,
+      SKILLS.TypeScript,
+      SKILLS.HTML,
+      SKILLS.CSS,
+      "RouterOS Script",
+    ],
   },
   {
     title: "SafeTrail",
