@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <rect x="8" y="8" width="984" height="984" rx="224" fill="#fff" stroke="#e4e7ef" stroke-width="16"/>
+  <g transform="translate(138 239) scale(0.573)">
+    <linearGradient id="left" gradientUnits="userSpaceOnUse" x1="272" y1="204" x2="520" y2="390"><stop offset="0" stop-color="#1511d0"/><stop offset="0.32" stop-color="#0b0a7e"/><stop offset="0.71" stop-color="#060540"/><stop offset="1" stop-color="#03040f"/></linearGradient>
+    <path d="M372 76Q378 61 394 60H575L242 832Q233 851 214 851H38Z" fill="url(#left)"/>
+    <linearGradient id="middle" gradientUnits="userSpaceOnUse" x1="-90" y1="43" x2="594" y2="-284"><stop offset="0" stop-color="#1514d4"/><stop offset="0.32" stop-color="#0e0c95"/><stop offset="0.71" stop-color="#07074e"/><stop offset="1" stop-color="#040510"/></linearGradient>
+    <path d="M624 74Q631 59 648 59H826L490 832Q481 851 462 851H281Z" fill="url(#middle)"/>
+    <linearGradient id="bowl" gradientUnits="userSpaceOnUse" x1="527" y1="0" x2="960" y2="0"><stop offset="0" stop-color="#1210cc"/><stop offset="0.32" stop-color="#0c0b92"/><stop offset="0.71" stop-color="#06043b"/><stop offset="1" stop-color="#030305"/></linearGradient>
+    <path d="M880 60C1078 76 1224 245 1224 455C1224 680 1062 852 850 852H527L608 665H822C940 663 1028 570 1028 444C1028 330 942 244 832 242H799Z" fill="url(#bowl)"/>
+  </g>
+</svg>

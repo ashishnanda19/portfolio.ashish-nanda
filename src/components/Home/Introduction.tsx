@@ -229,6 +229,37 @@ export default function Introduction({ name }: { name: string }) {
                 className="w-4 h-4 rounded-[4px] object-cover"
               />
             </motion.a>
+            <motion.a
+              href="https://www.diffloom.co.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative group inline-flex"
+              variants={{ rest: { scale: 1 }, hover: { scale: 1.12 } }}
+              initial="rest"
+              animate="rest"
+              whileHover="hover"
+              whileTap={{ scale: 0.92 }}
+              transition={{ type: "spring", stiffness: 400, damping: 18 }}
+            >
+              <motion.span
+                className="absolute -top-6 left-1/2 -translate-x-1/2 bg-black dark:bg-white text-white dark:text-black text-[10px] smalll px-2 py-0.5 rounded-md whitespace-nowrap pointer-events-none"
+                variants={{
+                  hover: { opacity: 1, y: 0 },
+                }}
+                initial={{ opacity: 0, y: 4 }}
+                transition={{ duration: 0.15 }}
+              >
+                DiffLoom
+                <span className="absolute left-1/2 -translate-x-1/2 -bottom-[3px] w-0 h-0 border-l-4 border-r-4 border-t-4 border-l-transparent border-r-transparent border-t-black dark:border-t-white" />
+              </motion.span>
+              <Image
+                src="/images/logos/diffloom.svg"
+                alt="DiffLoom"
+                width={16}
+                height={16}
+                className="w-4 h-4 rounded-[4px] object-cover"
+              />
+            </motion.a>
           </div>
         </div>
         {/* Right: Image */}
