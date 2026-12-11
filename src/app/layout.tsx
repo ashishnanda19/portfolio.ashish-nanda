@@ -12,6 +12,7 @@ import CardSpotlight from "@/components/Effects/CardSpotlight";
 import SideScroller from "@/components/Miscellaneous/SideScroller";
 import FallingLeaves, { LeafSprite } from "@/components/Autumn/Leaves";
 import AutumnMusicBoot from "@/components/Autumn/AutumnMusicBoot";
+import LeafBursts from "@/components/Autumn/LeafBursts";
 
 export const metadata: Metadata = {
   icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }] },
@@ -45,6 +46,7 @@ export default function RootLayout({
             <SideScroller />
             <LeafSprite />
             <FallingLeaves />
+            <LeafBursts />
             <AutumnMusicBoot />
             {children}
           </ApolloClientProvider>

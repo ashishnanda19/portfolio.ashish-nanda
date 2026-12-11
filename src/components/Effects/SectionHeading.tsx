@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { Leaf } from "@/components/Autumn/Leaves";
+import { releaseLeaves } from "@/components/Autumn/autumnFx";
 
 /** Film "chapter card": oversized outlined numeral drifting behind the title,
  *  letters masked up on scroll-in, and a line drawing across. */
@@ -100,7 +101,16 @@ export default function SectionHeading({
               },
             }}
           >
-            <Leaf kind={index === "02" ? "ginkgo" : "maple"} color={index === "02" ? "#e8b52f" : "#c2410c"} size={20} />
+            {/* Wiggles on hover; a press shakes a few more leaves loose. */}
+            <span
+              className="leaf-toy"
+              onClick={(e) => {
+                const b = e.currentTarget.getBoundingClientRect();
+                releaseLeaves({ x: b.left + b.width / 2, y: b.top + b.height / 2, mode: "burst", count: 4 });
+              }}
+            >
+              <Leaf kind={index === "02" ? "ginkgo" : "maple"} color={index === "02" ? "#e8b52f" : "#c2410c"} size={20} />
+            </span>
           </motion.span>
         </div>
       </div>
