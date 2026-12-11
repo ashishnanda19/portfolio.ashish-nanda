@@ -107,13 +107,17 @@ export default function AboutPage() {
         <h1 className={`jap text-4xl ${theme === "dark" ? "demon-red" : ""}`}>
           About
         </h1>
-        <p className="smalll text-sm text-muted-foreground mt-3 max-w-xl leading-relaxed">
-          Engineer. I love building, breaking, and shipping things. Backend,
-          distributed systems, and AI infrastructure excite me — I believe
-          actions speak louder than words, so I put my code where my mouth
-          is. Founder of Kredo, ML Analyst at Shipd (YC W24), and a former
-          Research Intern at IIT (BHU) (completed May 2026). Open to SWE roles
-          starting 2027.
+        <p className="smalll text-base text-foreground mt-3 max-w-xl leading-relaxed">
+          Backend and full-stack engineer who takes ideas all the way to
+          production.
+        </p>
+        <p className="smalll text-sm text-muted-foreground mt-2 max-w-xl leading-relaxed">
+          I build event-driven systems, real-time apps and LLM products,
+          including VidFlow, a distributed video transcoder with 250+ users,
+          and Diffloom, a macOS app for reviewing multi-agent code changes.
+          Founder of Kredo, ML Analyst at Shipd (YC W24), former Research
+          Intern at IIT (BHU) and open-source contributor to OpenSRE. CS at
+          Manipal University Jaipur, open to SWE roles from 2027.
         </p>
       </div>
 

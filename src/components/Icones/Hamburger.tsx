@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence, SVGMotionProps } from "motion/react";
-import { ThemeToggle } from "../ThemeToggle";
 import { useMobileView } from "@/hooks/useMobileView";
 import { useThemeMode } from "@/hooks/useThemeMode";
 import JapaneseNameLogo from "../Logo/JapaneseNameLogo";
@@ -186,14 +185,6 @@ export const Hamburger = () => {
                 ))}
               </nav>
 
-              <motion.div
-                initial={{ opacity: 0, scale: 0 }}
-                animate={{ opacity: 1, scale: 1.2 }}
-                transition={{ delay: 0.5, type: "spring" }}
-                className="mt-4"
-              >
-                <ThemeToggle />
-              </motion.div>
             </motion.div>
           </>
         )}

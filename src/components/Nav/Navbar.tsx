@@ -7,7 +7,7 @@ import { motion, useReducedMotion } from "motion/react";
 
 import MobileDock from "./MobileDock";
 import JapaneseNameLogo from "../Logo/JapaneseNameLogo";
-import { ThemeToggle } from "../ThemeToggle";
+import MusicToggle from "../Autumn/MusicToggle";
 import { useMobileView } from "@/hooks/useMobileView";
 import { useThemeMode } from "@/hooks/useThemeMode";
 
@@ -60,7 +60,13 @@ const Navbar = () => {
       </div>
       <div className=" flex items-center gap-4 justify-center">
         {isMobile ? (
-          <MobileDock />
+          <>
+            {/* The dock is full on phones, so the music toggle sits in the header. */}
+            <MusicToggle
+              className={`h-11 w-11 ${theme === "dark" ? "text-[#ff0000]" : "text-foreground"}`}
+            />
+            <MobileDock />
+          </>
         ) : (
           <>
             <nav
@@ -118,7 +124,9 @@ const Navbar = () => {
               ))}
             </nav>
             <div className="flex items-center">
-              <ThemeToggle />
+              <MusicToggle
+                className={`h-14 w-12 ${theme === "dark" ? "text-[#ff0000]" : "text-foreground"}`}
+              />
             </div>
           </>
         )}

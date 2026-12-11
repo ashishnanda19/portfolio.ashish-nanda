@@ -10,6 +10,8 @@ import PerfMode from "@/components/Effects/PerfMode";
 import ScrollProgress from "@/components/Effects/ScrollProgress";
 import CardSpotlight from "@/components/Effects/CardSpotlight";
 import SideScroller from "@/components/Miscellaneous/SideScroller";
+import FallingLeaves, { LeafSprite } from "@/components/Autumn/Leaves";
+import AutumnMusicBoot from "@/components/Autumn/AutumnMusicBoot";
 
 export const metadata: Metadata = {
   icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }] },
@@ -31,6 +33,8 @@ export default function RootLayout({
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
+          forcedTheme="light"
+          enableSystem={false}
           disableTransitionOnChange
         >
           <ApolloClientProvider>
@@ -39,6 +43,9 @@ export default function RootLayout({
             <ScrollProgress />
             <CardSpotlight />
             <SideScroller />
+            <LeafSprite />
+            <FallingLeaves />
+            <AutumnMusicBoot />
             {children}
           </ApolloClientProvider>
         </ThemeProvider>

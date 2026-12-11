@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
-import { useTheme } from "next-themes";
 import {
   IconHome,
   IconBriefcase,
@@ -11,8 +10,6 @@ import {
   IconSwords,
   IconCode,
   IconUser,
-  IconSun,
-  IconMoon,
 } from "@tabler/icons-react";
 
 interface DockItem {
@@ -30,38 +27,8 @@ const items: DockItem[] = [
   { name: "Skills", href: "/skills", icon: IconCode },
 ];
 
-// Inline View-Transition-API theme swap (top→bottom wipe)
-type DocumentVT = Document & {
-  startViewTransition?: (cb: () => void | Promise<void>) => {
-    ready: Promise<void>;
-    finished: Promise<void>;
-  };
-};
-
 const MobileDock = () => {
   const path = usePathname();
-  const { theme, setTheme } = useTheme();
-  const isDark = theme === "dark";
-
-  const toggleTheme = () => {
-    const target = isDark ? "light" : "dark";
-    const doc = document as DocumentVT;
-    if (!doc.startViewTransition) {
-      setTheme(target);
-      return;
-    }
-    const t = doc.startViewTransition(() => setTheme(target));
-    t.ready.then(() => {
-      doc.documentElement.animate(
-        { clipPath: ["inset(0 0 100% 0)", "inset(0 0 0% 0)"] },
-        {
-          duration: 1100,
-          easing: "cubic-bezier(0.65, 0, 0.35, 1)",
-          pseudoElement: "::view-transition-new(root)",
-        }
-      );
-    });
-  };
 
   return (
     <motion.div
@@ -126,25 +93,6 @@ const MobileDock = () => {
             </Link>
           );
         })}
-
-        {/* Divider */}
-        <span className="mx-1 h-5 w-px bg-black/15 dark:bg-white/15" />
-
-        {/* Theme toggle (compact) */}
-        <motion.button
-          type="button"
-          onClick={toggleTheme}
-          whileTap={{ scale: 0.85 }}
-          transition={{ type: "spring", stiffness: 400, damping: 18 }}
-          aria-label="Toggle theme"
-          className="flex items-center justify-center w-11 h-11 rounded-full text-black/65 dark:text-white/65 hover:cursor-pointer"
-        >
-          {isDark ? (
-            <IconSun size={19} stroke={1.75} />
-          ) : (
-            <IconMoon size={19} stroke={1.75} />
-          )}
-        </motion.button>
       </div>
     </motion.div>
   );

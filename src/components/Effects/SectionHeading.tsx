@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
+import { Leaf } from "@/components/Autumn/Leaves";
 
 /** Film "chapter card": oversized outlined numeral drifting behind the title,
  *  letters masked up on scroll-in, and a line drawing across. */
@@ -84,6 +85,23 @@ export default function SectionHeading({
               },
             }}
           />
+          {/* A leaf drifts down and settles at the end of the line. */}
+          <motion.span
+            aria-hidden
+            className="-ml-3 inline-block shrink-0"
+            variants={{
+              hidden: { opacity: 0, y: -26, x: -10, rotate: -70 },
+              show: {
+                opacity: 1,
+                y: 0,
+                x: 0,
+                rotate: 18,
+                transition: { delay: 1.1, duration: 1.4, ease: [0.22, 1, 0.36, 1] },
+              },
+            }}
+          >
+            <Leaf kind={index === "02" ? "ginkgo" : "maple"} color={index === "02" ? "#e8b52f" : "#c2410c"} size={20} />
+          </motion.span>
         </div>
       </div>
     </motion.div>
