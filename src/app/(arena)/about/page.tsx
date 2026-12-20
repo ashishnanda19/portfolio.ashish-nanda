@@ -10,7 +10,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { EXPERIENCE, EDUCATION, AWARDS, type TimelineItem } from "@/data/about";
+import { EXPERIENCE, EDUCATION, type TimelineItem } from "@/data/about";
 
 function TimelineCard({ item }: { item: TimelineItem }) {
   const image = item.image;
@@ -137,27 +137,6 @@ export default function AboutPage() {
             <TimelineCard key={i} item={item} />
           ))}
         </Accordion>
-      </Reveal>
-
-      <Reveal className="flex flex-col gap-2">
-        <h2 className="smalll text-lg">{"<"} Awards {" />"}</h2>
-        <div className="BentoCard !items-start !justify-start !p-4">
-          <div className="flex flex-col w-full">
-            {AWARDS.map((a, i) => (
-              <div
-                key={i}
-                className="flex items-center justify-between py-3 border-b border-border last:border-0"
-              >
-                <span className="smalll text-[13px] text-muted-foreground">
-                  {a.text}
-                </span>
-                <span className="smalll text-[9px] px-2 py-0.5 rounded border border-green-500/30 text-green-500/80 bg-green-500/5 shrink-0 ml-3">
-                  {a.badge}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
       </Reveal>
 
       <Cd />

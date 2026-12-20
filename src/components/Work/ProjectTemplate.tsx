@@ -3,7 +3,7 @@ import Image from "next/image";
 import type { StaticImageData } from "next/image";
 import { IconBrandGithub, IconExternalLink } from "@tabler/icons-react";
 import TechStackOverlap from "./TechStackOverlap";
-import { motion, useMotionValue, useSpring } from "motion/react";
+import { motion } from "motion/react";
 
 interface ProjectTemplateProps {
   title: string;
@@ -22,23 +22,8 @@ const ProjectTemplate: React.FC<ProjectTemplateProps> = ({
   link,
   stack,
 }) => {
-  const rx = useSpring(useMotionValue(0), { stiffness: 200, damping: 20 });
-  const ry = useSpring(useMotionValue(0), { stiffness: 200, damping: 20 });
-  const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    ry.set(((e.clientX - r.left) / r.width - 0.5) * 3);
-    rx.set(-((e.clientY - r.top) / r.height - 0.5) * 3);
-  };
-  const onLeave = () => {
-    rx.set(0);
-    ry.set(0);
-  };
-
   return (
     <motion.div
-      style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
-      onPointerMove={onMove}
-      onPointerLeave={onLeave}
       className="relative w-full rounded-xl overflow-hidden skillsDoubleBorder hover:cursor-pointer group h-full flex flex-col"
       initial="rest"
       animate="rest"
@@ -57,7 +42,6 @@ const ProjectTemplate: React.FC<ProjectTemplateProps> = ({
               src={image}
               alt={title + " project preview"}
               fill
-              priority
               className="object-cover"
             />
           </motion.div>

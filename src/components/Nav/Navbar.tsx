@@ -7,7 +7,7 @@ import { motion, useReducedMotion } from "motion/react";
 
 import MobileDock from "./MobileDock";
 import JapaneseNameLogo from "../Logo/JapaneseNameLogo";
-import MusicToggle from "../Autumn/MusicToggle";
+import { ThemeToggle } from "../ThemeToggle";
 import MailFilledIcon from "@/components/ui/mail-filled-icon";
 import { SITE } from "@/data/site";
 import { useMobileView } from "@/hooks/useMobileView";
@@ -63,7 +63,7 @@ const Navbar = () => {
       <div className=" flex items-center gap-4 justify-center">
         {isMobile ? (
           <>
-            {/* On phones, mail and music live in the header so nothing floats over content. */}
+            {/* On phones, mail and the theme switch live in the header so nothing floats over content. */}
             <a
               href={`mailto:${SITE.email}`}
               aria-label="Email Ashish"
@@ -71,9 +71,7 @@ const Navbar = () => {
             >
               <MailFilledIcon size={22} />
             </a>
-            <MusicToggle
-              className={`h-11 w-11 ${theme === "dark" ? "text-[#ff0000]" : "text-foreground"}`}
-            />
+            <ThemeToggle />
             <MobileDock />
           </>
         ) : (
@@ -133,9 +131,7 @@ const Navbar = () => {
               ))}
             </nav>
             <div className="flex items-center">
-              <MusicToggle
-                className={`h-14 w-12 ${theme === "dark" ? "text-[#ff0000]" : "text-foreground"}`}
-              />
+              <ThemeToggle />
             </div>
           </>
         )}

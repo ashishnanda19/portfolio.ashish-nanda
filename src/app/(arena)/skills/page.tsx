@@ -6,6 +6,7 @@ import {
   Cpp,
   Java,
   Python,
+  Swift,
   Javascript,
   SQL,
   Html,
@@ -50,6 +51,7 @@ const Languages = [
   { icon: <Cpp />, name: "C++" },
   { icon: <Java />, name: "Java" },
   { icon: <Python />, name: "Python" },
+  { icon: <Swift />, name: "Swift" },
   { icon: <Javascript />, name: "JavaScript" },
   { icon: <SQL />, name: "SQL" },
 ];

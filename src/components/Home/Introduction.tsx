@@ -3,85 +3,76 @@ import { motion } from "motion/react";
 import { useThemeMode } from "@/hooks/useThemeMode";
 import Image from "next/image";
 import IntroductionImage from "../../../public/images/IntroductionImage.jpeg";
-import { useEffect, useState, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import RoleRotator from "./RoleRotator";
 import InkName from "./InkName";
+import { SITE } from "@/data/site";
+import AshishPeek from "./AshishPeek";
 import ResumeButton from "./ResumeButton";
-import { DrawCircleText } from "../Miscellaneous/DrawCircleText";
 
 export default function Introduction({ name }: { name: string }) {
   const theme = useThemeMode();
-  const [showGlow, setShowGlow] = useState(false);
 
   // A segment is plain text, a bold lead-in ({ b }), or a ready-made node.
-  type Segment = string | { b: string } | ReactNode;
-  const introduction: { list?: boolean; segs: Segment[] }[] = [
+  type Segment = string | { b: string; href?: string } | ReactNode;
+  const introduction: { list?: boolean; heading?: boolean; segs: Segment[] }[] = [
+    { segs: ["Hey there! I'm", <AshishPeek key="peek" />, ":)"] },
     {
       segs: [
-        "I build things that",
-        <DrawCircleText key="ship" text="ship." />,
+        "Final-year Computer Science undergraduate at Manipal. I build scalable backends, real-time systems and LLM-powered products, and ship them to real users.",
       ],
     },
-    {
-      segs: [
-        "I'm a backend and full-stack developer who likes taking an idea all the way to something real people use. I work on event-driven systems, real-time apps and LLM products, and I don't count something as done until it runs in production.",
-      ],
-    },
-    { segs: ["What I've been building:"] },
+    { heading: true, segs: ["What I've Built"] },
+    { list: true, segs: [{ b: "Diffloom:", href: "https://www.diffloom.co.in/" }, "a macOS app that groups and risk-flags changes from Claude Code and Codex sessions into one review."] },
+    { list: true, segs: [{ b: "Boardlight:", href: "https://getboardlight.vercel.app/" }, "a macOS app for teachers that turns recorded classes into notes and short reels."] },
+    { list: true, segs: [{ b: "VidFlow:", href: "https://vidflow-transcoder.vercel.app/" }, "distributed video transcoding platform on AWS with a GPU path, 250+ users and 100+ stars."] },
+    { list: true, segs: [{ b: "SafeTrail:", href: "https://safetrail-app.vercel.app/" }, "real-time emergency response platform with live location and voice-triggered SOS."] },
+    { list: true, segs: [{ b: "HyperRAG-X:", href: "https://github.com/ashishnanda19/HyperRAG-X" }, "hybrid RAG platform with a multi-agent LangGraph pipeline."] },
+    { list: true, segs: [{ b: "Prism:", href: "https://github.com/ashishnanda19/Prism" }, "multi-threaded deep packet inspection engine in C++ that identifies apps from TLS SNI and blocks traffic by rules."] },
+    { list: true, segs: [{ b: "VectorForge:", href: "https://github.com/ashishnanda19/VectorForge" }, "vector database built from scratch in C++ with HNSW and a RAG pipeline."] },
+    { heading: true, segs: ["Open Source Contribution"] },
     {
       list: true,
       segs: [
-        { b: "Diffloom:" },
-        "a macOS app for anyone running multiple Claude Code or Codex sessions. It groups related changes across agents, explains why they belong together, and flags risks like leaked secrets, weakened tests and overlapping edits before you review. You can approve, revert a single hunk or send it back to the agent.",
-      ],
-    },
-    {
-      list: true,
-      segs: [
-        { b: "VidFlow:" },
-        "a distributed video transcoding platform that turns one upload into 360p to 1080p outputs. Its GPU path cut transcode time from 27s to 14s. 100+ GitHub stars and 250+ users.",
-      ],
-    },
-    {
-      list: true,
-      segs: [
-        { b: "OpenSRE:" },
-        "a merged open-source contribution where I fixed a resource leak across every storage provider, so connections now close cleanly after each sync.",
-      ],
-    },
-    {
-      list: true,
-      segs: [
-        { b: "IIT BHU:" },
-        "as a research intern, I built an optimization model for MSME supply chains that cut cost by 5.1% and emissions by 33%.",
-      ],
-    },
-    {
-      list: true,
-      segs: [
-        { b: "SafeTrail:" },
-        "a real-time emergency response platform with live location under 200ms, nearby services found in under 50ms, and voice-triggered SOS.",
-      ],
-    },
-    {
-      list: true,
-      segs: [
-        { b: "HyperRAG-X:" },
-        "a hybrid RAG platform where four agents work together, and a separate agent flags contradictions across documents.",
+        { b: "OpenSRE:", href: "https://www.opensre.com/" },
+        "AI SRE agent for incident investigation. Fixed a socket leak where storage backends (S3, GCS, Azure, Vercel, Neon) never closed their network connections.",
       ],
     },
   ];
-  useEffect(() => {
-    if (theme === "dark") {
-      setShowGlow(true);
-      const timeout = setTimeout(() => setShowGlow(false), 600);
-      return () => clearTimeout(timeout);
-    }
-  }, [theme]);
   return (
     <div className="w-full px-10 flex flex-col space-y-5">
+      {/* Profile header: animated banner, avatar overlapping its edge, status pill */}
+      <div className="relative -mx-4 sm:-mx-6">
+        <div className="profile-banner relative h-[150px] overflow-hidden rounded-2xl border border-border sm:h-[210px]">
+          {/* The original GIF, untouched and with no colour overlay, so it stays as sharp as the source allows */}
+          <Image
+            src="/images/header/banner.gif"
+            alt=""
+            fill
+            unoptimized
+            priority
+            sizes="(max-width: 768px) 100vw, 740px"
+            className="object-cover object-[60%_40%]"
+          />
+        </div>
+        <div className="relative -mt-12 flex items-end justify-between px-4 sm:px-6">
+          <div className="avatar-wrap">
+            <div className="h-[96px] w-[96px] overflow-hidden rounded-full border-4 border-background bg-card shadow-[0_4px_14px_rgba(0,0,0,0.28)] ring-1 ring-border sm:h-[112px] sm:w-[112px]">
+              <Image
+                src={IntroductionImage}
+                alt="Ashish Nanda"
+                width={112}
+                height={112}
+                quality={95}
+                className="h-full w-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* Introduction */}
-      <motion.div className="flex items-center justify-between pt-2 max-[425px]:flex-col max-[425px]:items-center max-[425px]:gap-4">
+      <motion.div className="flex items-center justify-between pt-0">
         {/* Left: Heading and Name/Handle */}
         <div className="flex flex-col gap-1 max-[425px]:order-2 w-full max-[425px]:items-center">
           <motion.h1 className="text-sm smalll mb-1">
@@ -104,6 +95,12 @@ export default function Introduction({ name }: { name: string }) {
           </div>
           <RoleRotator />
           <div className="flex items-center gap-2 mt-1">
+            <a
+              href={`mailto:${SITE.email}`}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#8a5a1f] bg-gradient-to-b from-[#c98a2b] to-[#9a5b2a] px-3 py-1.5 text-sm smalll text-[#fffaf1] shadow-[0_3px_10px_rgba(154,91,42,0.35)] transition-transform hover:-translate-y-0.5"
+            >
+              Get in touch <span aria-hidden>→</span>
+            </a>
             <ResumeButton />
             <motion.a
               href="https://x.com/ashish19n"
@@ -135,8 +132,8 @@ export default function Introduction({ name }: { name: string }) {
                 viewBox="0 0 50 50"
                 className="rounded-[4px]"
               >
-                <rect width="50" height="50" rx="9" fill="#000" stroke="#3f3f46" strokeWidth="1.5" />
-                <path fill="#fff" transform="translate(9 9) scale(0.64)" d="M 5.9199219 6 L 20.582031 27.375 L 6.2304688 44 L 9.4101562 44 L 21.986328 29.421875 L 31.986328 44 L 44 44 L 28.681641 21.669922 L 42.199219 6 L 39.029297 6 L 27.275391 19.617188 L 17.933594 6 L 5.9199219 6 z M 9.7167969 8 L 16.880859 8 L 40.203125 42 L 33.039062 42 L 9.7167969 8 z" />
+                <rect width="50" height="50" rx="9" className="fill-[#000] dark:fill-[#fff]" />
+                <path className="fill-[#fff] dark:fill-[#000]" transform="translate(7 7) scale(0.72)" d="M 5.9199219 6 L 20.582031 27.375 L 6.2304688 44 L 9.4101562 44 L 21.986328 29.421875 L 31.986328 44 L 44 44 L 28.681641 21.669922 L 42.199219 6 L 39.029297 6 L 27.275391 19.617188 L 17.933594 6 L 5.9199219 6 z M 9.7167969 8 L 16.880859 8 L 40.203125 42 L 33.039062 42 L 9.7167969 8 z" />
               </svg>
             </motion.a>
             <motion.a
@@ -276,20 +273,6 @@ export default function Introduction({ name }: { name: string }) {
             </motion.a>
           </div>
         </div>
-        {/* Right: Image */}
-        <div className="flex items-center max-[425px]:order-1 max-[425px]:mb-2">
-          <div className="avatar-wrap">
-          <div className={`ProfileDoubleBorder${showGlow ? " red-glow" : ""}`}>
-            <Image
-              src={IntroductionImage}
-              alt="Japanese Name Logo"
-              width={110}
-              height={110}
-              className="rounded-[0.55rem] object-cover w-[107px] h-[107px] block"
-            />
-          </div>
-          </div>
-        </div>
       </motion.div>
 
       {/* testimonial */}
@@ -299,6 +282,8 @@ export default function Introduction({ name }: { name: string }) {
             key={`line-${lineIdx}`}
             className={`w-full ${
               line.list ? "text-[16px] pl-4 max-[425px]:pl-2" : ""
+            } ${
+              line.heading ? "mt-3 text-[22px] font-bold" : ""
             }`}
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
@@ -310,9 +295,27 @@ export default function Introduction({ name }: { name: string }) {
           >
             {line.segs.map((item, itemIdx) => {
               if (typeof item === "object" && item !== null && "b" in item) {
+                const { b, href } = item as { b: string; href?: string };
+                if (!href) {
+                  return (
+                    <span key={itemIdx} className="font-bold">
+                      {b}{" "}
+                    </span>
+                  );
+                }
+                const name = b.replace(/:$/, "");
                 return (
                   <span key={itemIdx} className="font-bold">
-                    {(item as { b: string }).b}{" "}
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="proj-link"
+                      aria-label={`${name} (opens in a new tab)`}
+                    >
+                      {name}
+                    </a>
+                    {b.endsWith(":") ? ":" : ""}{" "}
                   </span>
                 );
               }

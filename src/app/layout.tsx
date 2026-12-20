@@ -5,14 +5,8 @@ import { neu, lombok, cath, jap, instrument } from "@/lib/font";
 
 import { ThemeProvider } from "@/providers/ThemeProvider";
 import ApolloClientProvider from "@/providers/ApolloClientProvider";
-import Backdrop from "@/components/Effects/Backdrop";
 import PerfMode from "@/components/Effects/PerfMode";
 import ScrollProgress from "@/components/Effects/ScrollProgress";
-import CardSpotlight from "@/components/Effects/CardSpotlight";
-import SideScroller from "@/components/Miscellaneous/SideScroller";
-import FallingLeaves, { LeafSprite } from "@/components/Autumn/Leaves";
-import AutumnMusicBoot from "@/components/Autumn/AutumnMusicBoot";
-import LeafBursts from "@/components/Autumn/LeafBursts";
 
 export const metadata: Metadata = {
   icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }] },
@@ -34,20 +28,12 @@ export default function RootLayout({
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
-          forcedTheme="light"
           enableSystem={false}
           disableTransitionOnChange
         >
           <ApolloClientProvider>
-            <Backdrop />
             <PerfMode />
             <ScrollProgress />
-            <CardSpotlight />
-            <SideScroller />
-            <LeafSprite />
-            <FallingLeaves />
-            <LeafBursts />
-            <AutumnMusicBoot />
             {children}
           </ApolloClientProvider>
         </ThemeProvider>

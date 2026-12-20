@@ -1,9 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
-import { Leaf } from "@/components/Autumn/Leaves";
-import { releaseLeaves } from "@/components/Autumn/autumnFx";
+import { motion } from "motion/react";
 
 /** Film "chapter card": oversized outlined numeral drifting behind the title,
  *  letters masked up on scroll-in, and a line drawing across. */
@@ -16,29 +13,17 @@ export default function SectionHeading({
   children: string;
   index?: string;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-  const numX = useTransform(scrollYProgress, [0, 1], [-60, 60]);
-
   return (
     <motion.div
-      ref={ref}
       className="relative mb-6 pt-6"
       initial="hidden"
       whileInView="show"
       viewport={{ once: true, margin: "0px 0px -10% 0px" }}
     >
       {index && (
-        <motion.span
-          aria-hidden
-          className="chapter-numeral jap"
-          style={{ x: numX }}
-        >
+        <span aria-hidden className="chapter-numeral jap">
           {index}
-        </motion.span>
+        </span>
       )}
       <div className="relative">
         <motion.p
@@ -86,31 +71,21 @@ export default function SectionHeading({
               },
             }}
           />
-          {/* A leaf drifts down and settles at the end of the line. */}
+          {/* A sparkle pops in at the end of the line and keeps twinkling. */}
           <motion.span
             aria-hidden
             className="-ml-3 inline-block shrink-0"
             variants={{
-              hidden: { opacity: 0, y: -26, x: -10, rotate: -70 },
+              hidden: { opacity: 0, scale: 0, rotate: -90 },
               show: {
                 opacity: 1,
-                y: 0,
-                x: 0,
-                rotate: 18,
-                transition: { delay: 1.1, duration: 1.4, ease: [0.22, 1, 0.36, 1] },
+                scale: 1,
+                rotate: 0,
+                transition: { delay: 1.1, type: "spring", stiffness: 260, damping: 14 },
               },
             }}
           >
-            {/* Wiggles on hover; a press shakes a few more leaves loose. */}
-            <span
-              className="leaf-toy"
-              onClick={(e) => {
-                const b = e.currentTarget.getBoundingClientRect();
-                releaseLeaves({ x: b.left + b.width / 2, y: b.top + b.height / 2, mode: "burst", count: 4 });
-              }}
-            >
-              <Leaf kind={index === "02" ? "ginkgo" : "maple"} color={index === "02" ? "#e8b52f" : "#c2410c"} size={20} />
-            </span>
+            <span className="anime-sparkle" />
           </motion.span>
         </div>
       </div>

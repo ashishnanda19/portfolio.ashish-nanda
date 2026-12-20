@@ -152,8 +152,8 @@ const TechStackOverlap = ({
             key={index}
             className={`relative rounded-full flex items-center justify-center border overflow-visible ${
               isDark
-                ? "bg-[#0f0c0a] border-white/15"
-                : "bg-[#fffaf1] border-black/15"
+                ? "bg-[#111] border-transparent"
+                : "bg-[#f4f4f4] border-transparent"
             }`}
             style={{
               width: size,
@@ -182,8 +182,8 @@ const TechStackOverlap = ({
         <div
           className={`relative rounded-full flex items-center justify-center border ${
             isDark
-              ? "bg-[#0f0c0a] border-white/15"
-              : "bg-[#fffaf1] border-black/15"
+              ? "bg-[#111] border-transparent"
+              : "bg-[#f4f4f4] border-transparent"
           }`}
           style={{
             width: size,
