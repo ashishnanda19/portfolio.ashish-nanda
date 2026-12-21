@@ -50,16 +50,6 @@ const SOCIALS = [
     ),
   },
   {
-    name: "LeetCode",
-    href: SITE.socials.leetcode,
-    svg: (
-      <svg viewBox="0 0 24 24" className={icon} strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
-        <path d="M15.5 5.5 8.2 12.8a2.4 2.4 0 0 0 0 3.4l2.6 2.6a2.4 2.4 0 0 0 3.4 0L16 17" />
-        <path d="M9.5 11.5 14 7M11 14h8" />
-      </svg>
-    ),
-  },
-  {
     name: "Email",
     href: `mailto:${SITE.email}`,
     svg: (
@@ -90,12 +80,13 @@ const Footer = () => {
           className="group mt-3 inline-flex items-baseline gap-3 text-foreground"
           aria-label="Email Ashish"
         >
-          <span className="jap text-6xl leading-none sm:text-7xl">
-            Let&apos;s <em className="font-serif italic text-[#b45309] dark:text-[#f2c443]">talk</em>
+          <span className="jap talk-line text-6xl leading-none sm:text-7xl">
+            <span className="talk-word">Let&apos;s</span>{" "}
+            <em className="talk-word talk-shine font-serif italic" style={{ animationDelay: "0.15s, 0s" }}>talk</em>
           </span>
           <span
             aria-hidden
-            className="text-3xl text-[#9a5b2a] transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 dark:text-[#e7b33f]"
+            className="talk-arrow text-3xl text-[#9a5b2a] dark:text-[#e7b33f]"
           >
             ↗
           </span>
