@@ -23,11 +23,11 @@ export default function Introduction({ name }: { name: string }) {
       ],
     },
     { heading: true, segs: ["What I've Built"] },
-    { list: true, segs: [{ b: "VidFlow:", href: "https://vidflow-transcoder.vercel.app/" }, "distributed video transcoding platform on AWS with a GPU path, 250+ users and 100+ stars."] },
     { list: true, segs: [{ b: "changehop:", href: "https://www.changehop.com/" }, "connects your coding agents. They hand the work to each other, run your tests and fix what fails."] },
     { list: true, segs: [{ b: "Diffloom:", href: "https://www.diffloom.co.in/" }, "a macOS app that groups and risk-flags changes from Claude Code and Codex sessions into one review."] },
-    { list: true, segs: [{ b: "SafeTrail:", href: "https://safetrail-app.vercel.app/" }, "real-time emergency response platform with live location and voice-triggered SOS."] },
     { list: true, segs: [{ b: "Boardlight:", href: "https://getboardlight.vercel.app/" }, "a macOS app for teachers that turns recorded classes into notes and short reels."] },
+    { list: true, segs: [{ b: "VidFlow:", href: "https://vidflow-transcoder.vercel.app/" }, "distributed video transcoding platform on AWS with a GPU path, 250+ users and 100+ stars."] },
+    { list: true, segs: [{ b: "SafeTrail:", href: "https://safetrail-app.vercel.app/" }, "real-time emergency response platform with live location and voice-triggered SOS."] },
     { list: true, segs: [{ b: "HyperRAG-X:", href: "https://github.com/ashishnanda19/HyperRAG-X" }, "hybrid RAG platform with a multi-agent LangGraph pipeline."] },
     { list: true, segs: [{ b: "Prism:", href: "https://github.com/ashishnanda19/Prism" }, "multi-threaded deep packet inspection engine in C++ that identifies apps from TLS SNI and blocks traffic by rules."] },
     { list: true, segs: [{ b: "VectorForge:", href: "https://github.com/ashishnanda19/VectorForge" }, "vector database built from scratch in C++ with HNSW and a RAG pipeline."] },
@@ -211,7 +211,7 @@ export default function Introduction({ name }: { name: string }) {
               </svg>
             </motion.a>
             <motion.a
-              href="https://www.kredopay.site/"
+              href="https://www.changehop.com/"
               target="_blank"
               rel="noopener noreferrer"
               className="relative group inline-flex"
@@ -230,12 +230,12 @@ export default function Introduction({ name }: { name: string }) {
                 initial={{ opacity: 0, y: 4 }}
                 transition={{ duration: 0.15 }}
               >
-                Kredo
+                changehop
                 <span className="absolute left-1/2 -translate-x-1/2 -bottom-[3px] w-0 h-0 border-l-4 border-r-4 border-t-4 border-l-transparent border-r-transparent border-t-black dark:border-t-white" />
               </motion.span>
               <Image
-                src="/images/logos/kredo.png"
-                alt="Kredo"
+                src="/images/logos/changehop.svg"
+                alt="changehop"
                 width={16}
                 height={16}
                 className="w-4 h-4 rounded-[4px] object-cover"
